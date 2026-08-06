@@ -1,0 +1,23 @@
+sudo -I
+yum install docker -y
+
+Activated the docker daemon : systemctl start docker
+
+docker pull
+
+----------------------------Jenkins--------------------------------
+
+
+docker images : to check the images
+docker ps : to check the containers
+
+
+docker pull jenkins/jenkins:lts
+
+docker run -d --name jenkins-server -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts
+
+docker ps
+
+docker exec jenkins-server cat /var/jenkins_home/secrets/initialAdminPassword
+
+------------------------Completed-----------------------------------
